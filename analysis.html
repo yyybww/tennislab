@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TennisLab AI · 正手分析</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./pose-engine.js"></script>
+<script type="module" src="./app.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131b17">
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M2 14Q22 14 26 38M14 2Q18 24 38 26" fill="none" stroke="#131514" stroke-width="2.7"/></svg>TennisLab <b>AI</b></div>
+  <div class="actions"><a class="pairLink" href="./">个人教练与训练档案</a><span class="local">仅在本机处理</span></div>
+</div></header>
+<main class="wrap">
+  <div class="bar title">
+    <h1>正手分析</h1>
+    <div class="actions"><a class="pairLink" href="./compare.html" target="_blank" rel="noopener">双视频对比</a><button id="sample" hidden>查看示例</button>
+    <input type="file" id="file" accept="video/mp4,video/quicktime,.mp4,.mov" hidden>
+    <button class="primary" id="pick"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></svg>导入视频</button></div>
+  </div>
+  <div id="setup">
+      <label>持拍手<select id="hand"><option value="right">右手</option><option value="left">左手</option></select></label>
+      <label>视角<select id="view"><option value="unknown">未指定</option><option value="side">侧面</option><option value="front">正面</option><option value="rear">背面</option><option value="oblique">斜侧面</option></select></label>
+      <label>起点 / 秒<input type="number" id="from" min="0" step="0.001" value="0"></label>
+      <label>终点 / 秒<input type="number" id="to" min="0" step="0.001"></label>
+      <label class="confirm"><input type="checkbox" id="confirm">选区内是一次正手</label>
+      <button id="run" class="primary" disabled>分析选区</button>
+  </div>
+  <div class="bar hint"><span id="message" role="status">选取一段视频，确认正手后可估算阶段。</span><span id="frameInfo"></span></div>
+  <div class="grid"><div class="left">
+    <section class="player" aria-label="本地视频播放器">
+      <div id="screen">
+        <video muted playsinline preload="auto"></video><canvas hidden></canvas>
+        <p id="placeholder">将 MP4 或 MOV 视频拖到这里</p>
+      </div>
+      <div class="controls">
+        <button id="play" aria-label="播放" disabled><svg viewBox="0 0 24 24"><path id="symbol" d="M6 3L21 12 6 21Z"/></svg></button>
+        <button id="prev" disabled aria-label="上一帧">◀│</button>
+        <button id="next" disabled aria-label="下一帧">│▶</button>
+        <output id="clock">--:--</output>
+        <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="视频位置" disabled>
+        <span id="end">--:--</span>
+        <select id="speed" aria-label="播放速度" disabled><option value="1">1.0×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+      </div>
+    </section>
+    <section id="chartBox" class="panel" hidden>
+      <div class="bar"><h2>角度变化</h2><select id="series" aria-label="图表角度"></select></div>
+      <canvas id="plot" role="img" aria-label="点击曲线可定位视频，断线表示未知"></canvas>
+      <div class="bar"><small>点击图表定位 · 断线表示未知</small><span id="readout"></span></div>
+    </section>
+    </div>
+    <aside>
+      <div class="block">
+        <div class="bar"><h2>人体骨骼</h2><input type="checkbox" role="switch" aria-label="显示人体骨骼" id="toggle" checked></div>
+        <div id="status" role="status">等待视频</div>
+        <p id="viewNote">拖动进度条或暂停查看骨骼。可见度不足的关节将隐藏。</p>
+        <div id="values" hidden><dl id="metrics"></dl><small>二维投影 · 黄线为手腕，蓝线为髋中点</small></div>
+      </div>
+      <div class="block" id="stages" hidden>
+        <div class="bar"><h2>阶段标记</h2><button id="erase">清空</button></div>
+        <div id="marks"></div><small>点时间跳转，点“标记”使用当前帧。估算须复核。</small>
+      </div>
+      <div class="block" id="summary" hidden>
+        <h2>选区数据</h2><dl id="quality"></dl>
+        <div class="actions"><button id="csv">导出 CSV</button><button id="json">导出 JSON</button></div>
+      </div>
+      <div class="block" id="info">
+        <h2>视频信息</h2>
+        <dl><dt>文件</dt><dd id="filename">—</dd>
+        <dt>显示尺寸</dt><dd id="size">—</dd>
+        <dt>视频时长</dt><dd id="duration">—</dd></dl>
+      </div>
+      <div class="block note" id="note">
+        <h2>拍摄建议</h2><p>固定机位，从侧面拍摄单人正手。让双脚、头顶和挥拍手臂始终留在画面内。</p>
+      </div>
+    </aside>
+  </div>
+  <div class="foot">
+    <span id="credit" hidden>示例取自 <a href="https://commons.wikimedia.org/wiki/File:0DRIVE.ogv" target="_blank" rel="noreferrer">Dardo 86 7 · 0DRIVE</a>，已截取、静音及转码，骨骼为本地叠加 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a></span>
+    <span>姿态预览基于 <a href="./AI-Coach-MIT.txt" target="_blank" rel="noreferrer">AI Coach</a> 与 MediaPipe Full</span>
+  </div>
+<footer class="credits">TennisLab AI　·　<a href="./credits.txt" target="_blank" rel="noopener">开源组件及许可</a></footer></main>
+</body></html>

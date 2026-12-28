@@ -1,0 +1,66 @@
+.wrap{width:min(1220px,94%)}
+body{font-size:14px;font-variant-numeric:tabular-nums}
+header .bar{height:54px}
+button,select{padding:7px 13px;font-size:14px}
+input{accent-color:var(--lime);margin:0;vertical-align:middle}
+select,input[type=number],input[type=text],#creditLine{background:#121614;color:#f1f4f2;border:1px solid #424945;border-radius:7px;font:inherit;padding:6px}
+#sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lane{overflow:hidden;--accent:var(--lime)}
+.lane+.lane{--accent:#65d7ff}
+.strip,.setup,.status,.review,#gate,#transport,#stats,.chart,details{padding:12px 16px}
+.strip h2,.review small,output{color:var(--accent)}
+.strip h2:before{content:'';display:inline-block;width:4px;height:15px;vertical-align:-1px;background:currentColor;border-radius:3px;margin-right:9px}
+.fileName{flex:1;margin:0 12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#bcc5be;font-size:13px}
+.screen{position:relative;display:grid;place-items:center;height:clamp(250px,40vh,438px);background:#090b0a;color:#929b95}
+.screen video,.screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.controls{gap:7px;flex-wrap:wrap}
+.controls button,.pick,.review button{padding:5px 9px;font-size:13px}
+.controls input{flex:1;min-width:60px;accent-color:var(--accent)}
+.setup,.review{border-top:1px solid var(--line)}
+.setup,#gate,.credit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.setup label{color:#bcc5be;font-size:13px}
+.setup label:nth-child(-n+4){flex:1}
+.setup select,.setup input[type=number]{display:block;width:100%;min-width:72px;margin-top:4px}
+.setup button{margin-left:auto}
+.status{font-size:13px;color:#bdc7c1;padding-top:0}
+.review .mark{grid-template-columns:1fr 1.5fr 1.3fr}
+.mark .done{color:var(--accent)}
+#gate,#transport,#stats,.chart,details,.credit{margin-top:14px}
+#gate button{margin-left:auto}
+#gate small{width:100%}
+#transport .actions,#phases{display:flex;flex-wrap:wrap;gap:8px}
+#phases{flex:1}
+#phases button{flex:1;justify-content:center;white-space:nowrap}
+#phases .active{border-color:var(--lime);color:var(--lime)}
+#transport .bar{margin-top:10px;flex-wrap:wrap}
+#feedback,#warning{color:#ffca8c;margin:12px 0}
+#warning.pass{color:#b1beb6}
+#stats,details{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:#b3beb8}
+#stats tr:nth-child(2){color:var(--lime)}
+#stats tr:nth-child(3){color:#65d7ff}
+tr:last-child td{border:0}
+#stats:empty{display:none}
+.chart svg{display:block;width:100%;max-width:940px;margin:auto}
+#figure{cursor:crosshair}
+summary{cursor:pointer}
+details p{margin:12px 0;color:#bcc5be}
+.credit input{flex:1}
+@media(max-width:950px){#sides{gap:8px}.controls{font-size:12px}.screen{height:34vw}.setup,.strip,.review{padding:10px}}
+@media(max-width:720px){#sides{grid-template-columns:1fr}.screen{height:58vw}.title h1{font-size:21px}.strip h2{font-size:15px}.review .mark{font-size:13px}.bar{flex-wrap:wrap}button{padding:7px 9px}#phases button{font-size:12px}}
+#reportPreview{padding:0;width:min(1000px,96vw);max-width:96vw;background:#19231f;border:1px solid #41534a;border-radius:14px;color:#f3f8f3}
+#reportPreview::backdrop{background:#07100bd9}
+.reportBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 20px}
+.reportBar span{color:#bdc9c2;margin-right:auto;font-size:13px}
+.reportModes{display:flex;background:#0e1714;padding:4px;border-radius:10px}
+.reportBar button{padding:8px 12px;font-size:14px}
+.reportModes button{border:0;color:#c3d2cc}
+.reportModes [aria-pressed=true]{background:#34594d;color:white}
+.reportBody{height:calc(88vh - 85px);overflow:hidden}
+@media(max-width:850px){.reportBar{gap:6px;padding:8px}.reportBar button{padding:6px 8px}.reportBody{height:calc(84vh - 125px)}}
+.reportBody iframe{display:block;border:0;transform-origin:top left;background:#293330}
+#reportHint{font-size:13px;color:#c3cfc9;margin:0 0 12px}
+#reportHint.ready{color:var(--lime)}

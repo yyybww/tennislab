@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TennisLab AI · 双视频对比</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./compare.css">
+<script defer src="./pose-engine.js"></script>
+<script type="module" src="./dual.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131b17">
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M2 14Q22 14 26 38M14 2Q18 24 38 26" fill="none" stroke="#131514" stroke-width="2.7"/></svg>TennisLab <b>AI</b></div>
+<a class="pairLink" href="./">个人教练</a>
+</div></header>
+<main class="wrap">
+<div class="bar title"><h1>正手动作对比</h1><div class="actions">
+<label><input id="bones" type="checkbox" checked> 骨骼</label>
+<select id="rate" aria-label="回放速度"><option value="1">1.0×</option><option value=".5" selected>0.5×</option><option value=".25">0.25×</option></select>
+<button id="edit" hidden>修改关键帧</button>
+<button id="report" class="primary" disabled>生成训练报告</button>
+</div></div>
+<p id="reportHint" role="status">请先分别分析两侧选区，复核各五个关键帧后按阶段对齐。</p>
+<div id="sides"></div>
+<template id="lane">
+<section class="lane panel">
+<div class="bar strip"><h2></h2><span class="fileName">MP4 / MOV</span><input type="file" hidden accept=".mp4,.mov,video/mp4,video/quicktime"><button class="pick">导入视频</button></div>
+<div class="screen"><video playsinline muted preload="auto"></video><canvas hidden></canvas><span>拖入单人正手视频</span></div>
+<div class="controls">
+<button class="play" disabled>播放</button><button class="prev" disabled aria-label="上一帧">◀│</button><button class="next" disabled aria-label="下一帧">│▶</button>
+<input class="seek" type="range" min="0" max="1" step="1" value="0" aria-label="定位视频帧" disabled><output>—</output>
+</div>
+<div class="setup">
+<label>持拍手<select class="hand"><option value="">请选择</option><option value="right">右手</option><option value="left">左手</option></select></label>
+<label>视角<select class="view"></select></label>
+<label>起点 s<input class="from" type="number" min="0" step=".001" value="0"></label>
+<label>终点 s<input class="to" type="number" min="0" step=".001"></label>
+<label><input type="checkbox" class="single"> 一次正手</label>
+<label><input type="checkbox" class="slow"> 变速或慢放素材</label>
+<button class="run primary" disabled>分析选区</button>
+</div>
+<div class="status" role="status">选择持拍手、机位和起止时间，每侧最多 1800 帧。</div>
+<div class="review" hidden><div class="bar"><h2>关键帧复核</h2><small class="count"></small><button class="erase">清空</button></div>
+<div class="anchors"></div></div>
+</section>
+</template>
+<section id="gate" class="panel">
+<label><input id="camera" type="checkbox"> 已核对两段拍摄方位、高度近似，画面均未镜像</label>
+<button id="align" class="primary" disabled>按阶段对齐</button>
+<small id="remaining" role="status">请在两侧分别导入视频并分析选区。</small>
+<small>先点候选定位，或直接逐帧找动作。逐项确认当前画面，随挥选取有代表性的结束姿态。机位未经核对时仅比较时间。</small>
+</section>
+<section id="results" hidden>
+<div class="panel" id="transport">
+<div class="actions"><button id="syncPlay" class="primary">同步回放</button><div id="phases"></div></div>
+<div class="bar"><strong id="position"></strong><small>按训练片节奏回放 · 任一侧可逐帧联动</small></div>
+</div>
+<p id="warning"></p>
+<div id="stats" class="panel"></div>
+<div class="panel chart" hidden><div class="bar"><h2>阶段时间曲线</h2><select id="metric" aria-label="对比指标"></select></div><div id="figure"></div></div>
+<section id="wrist" class="panel chart" hidden><h2>手腕相对轨迹</h2><small>以同帧髋中点为原点，单位为躯干长 L。圆点为关键帧，圆环为当前帧。</small><div id="path"></div></section>
+<details class="panel"><summary>阶段耗时、有效率与测量定义</summary><div id="details"></div></details>
+<label class="credit">报告备注（可选）<input id="reportMemo" type="text" maxlength="72" placeholder="本次训练目标、选帧依据或测试说明"></label>
+<label class="credit">报告素材署名（可选）<input id="creditLine" maxlength="650" placeholder="来源、作者、许可及改动"></label>
+</section>
+<p id="feedback" role="status"></p>
+<div class="foot"><a href="./analysis.html" target="_blank" rel="noopener">单视频分析</a><span>AI Coach · MediaPipe Full · Rate My Tennis contributors / MIT</span></div>
+<footer class="credits">TennisLab AI　·　<a href="./credits.txt" target="_blank" rel="noopener">开源组件及许可</a></footer></main></body></html>
